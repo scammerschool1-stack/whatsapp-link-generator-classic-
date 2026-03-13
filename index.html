@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>WhatsApp Link Generator</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+body{
+font-family: Arial, Helvetica, sans-serif;
+background: linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+margin:0;
+color:white;
+}
+
+.container{
+background:#111;
+padding:40px;
+border-radius:12px;
+width:350px;
+text-align:center;
+box-shadow:0 10px 30px rgba(0,0,0,0.6);
+}
+
+h1{
+margin-top:0;
+color:#25D366;
+}
+
+label{
+display:block;
+margin-top:15px;
+font-size:14px;
+text-align:left;
+}
+
+input{
+width:100%;
+padding:12px;
+margin-top:5px;
+border:none;
+border-radius:6px;
+font-size:14px;
+outline:none;
+}
+
+button{
+margin-top:20px;
+width:100%;
+padding:12px;
+border:none;
+border-radius:6px;
+background:#25D366;
+color:white;
+font-size:16px;
+font-weight:bold;
+cursor:pointer;
+}
+
+button:hover{
+background:#1ebe5d;
+}
+
+.result{
+margin-top:20px;
+background:#000;
+padding:10px;
+border-radius:6px;
+font-size:13px;
+word-break:break-all;
+}
+
+.power{
+margin-top:25px;
+font-size:12px;
+color:#aaa;
+}
+
+.power span{
+color:#25D366;
+font-weight:bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>WhatsApp Link Generator</h1>
+
+<label>Number</label>
+<input id="number" placeholder="2348012345678">
+
+<label>Text to show</label>
+<input id="text" placeholder="From Ðarlingtøn">
+
+<button onclick="generate()">Generate Link</button>
+
+<div class="result" id="result">
+Link =
+</div>
+
+<div class="power">
+Powered by <span>Ðarlingtøn</span>
+</div>
+
+</div>
+
+<script>
+
+function generate(){
+
+let number=document.getElementById("number").value.trim();
+let text=document.getElementById("text").value.trim();
+
+if(number=="" || text==""){
+alert("Enter number and text");
+return;
+}
+
+let encoded=encodeURIComponent(text);
+
+let link="https://wa.me/"+number+"?text="+encoded;
+
+document.getElementById("result").innerHTML="Link = <br>"+link;
+
+}
+
+</script>
+
+</body>
+</html>
